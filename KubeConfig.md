@@ -62,13 +62,22 @@ The aforementioned YAML file consists of 3 separated sections:
 3. Contexts
    To connect the dots between the defined users and clusters. 
 
-**Note** 
+##Note 
 1. current-context sets the default context used by kubectl command.
 2. The users can be restricted to access a designated namespace already defined in a particular cluster. This is done by using the following under the **contexts** section:
    ```
    namespace: prod-tier
    ```
-
+3. There is a possibility to put the certificate-authority within the YAML file. This is done replacing the certificate-authority key with **certificate-authority-data** and the value is the base64 encoded certificate content:
+   ```
+   cat ca.crt | base64
+   ```
+   the key:value entry is like so:
+   ```
+   certificate-authority-data:
+   <put the base64 encoded CA content here>
+   ```
+  
 # Commands:
 
 1. The following shows the content of the current kubeconfig file on the screen.
