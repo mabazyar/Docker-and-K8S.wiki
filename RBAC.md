@@ -68,3 +68,7 @@ roleRef:
    ```
    kubectl auth can-i create pods --as tom
    ```
+   It is even possible to dive dipper to see if a particular user has access to a designated namespace:
+   ```
+   kubectl auth can-i create pods --as joe --namespace staging
+   ```
