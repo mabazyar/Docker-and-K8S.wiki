@@ -9,9 +9,12 @@ kind: Role
 metadata:
   name: operator
 rules:
-  - apiGroup: [""]
+  - apiGroups: [""]
     resources: ["pod"]
     verbs: ["get", "list", "add", "update", "create"]
+  - apiGroups: [""]
+    resources: ["configMap"]
+    verbs: ["create"]
 ```
 
 So, now the defined RBAC set needs to be assigned to a particular user
