@@ -61,3 +61,10 @@ The aforementioned YAML file consists of 3 separated sections:
    It lists out the target clusters
 3. Contexts
    To connect the dots between the defined users and clusters. 
+
+# Commands:
+
+1. The following shows the content of the current kubeconfig file on the screen.
+   ```
+   kubectl config view
+   ```
