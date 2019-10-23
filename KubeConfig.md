@@ -62,9 +62,15 @@ The aforementioned YAML file consists of 3 separated sections:
 3. Contexts
    To connect the dots between the defined users and clusters. 
 
+**Note** current-context sets the default context used by kubectl command.
+
 # Commands:
 
 1. The following shows the content of the current kubeconfig file on the screen.
    ```
    kubectl config view
+   ```
+2. It sets the pre-defined current-context to something else meant to be.
+   ```
+   kubectl config use-context tom@kube-dev
    ```
