@@ -42,3 +42,14 @@ roleRef:
    namespace: developers 
    ```
    If the namespace is not defined into the YAML file, the default namespace is picked up implicitly.
+
+# Commands
+
+1. To list out the defined roles
+   ```
+   kubectl get roles
+   ```
+2. To list out the defined role-bindings
+   ```
+   kubectl get rolebindings
+   ```
