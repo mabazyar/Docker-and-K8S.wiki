@@ -53,3 +53,7 @@ roleRef:
    ```
    kubectl get rolebindings
    ```
+3. To check out if you have access to a particular resource, you can easily communicate with k8s, like so:
+   ```
+   kubectl auth can-i delete nodes
+   ```
