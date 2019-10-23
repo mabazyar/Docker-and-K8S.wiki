@@ -29,6 +29,6 @@ subjects:
 roleRef:
 - kind: Role
   name: developer
-  apiGroup:rbac.authorization.k8s.io
+  apiGroup: rbac.authorization.k8s.io
 ```
 
