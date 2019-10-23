@@ -12,6 +12,7 @@ So the associated kubeconfig file is like so:
 ```
 apiVersion: V1
 kind: Config
+current-context: ali@kube-prod
 users:
 - name: ali
   user:
