@@ -42,6 +42,14 @@ roleRef:
    namespace: developers 
    ```
    If the namespace is not defined into the YAML file, the default namespace is picked up implicitly.
+2. The granular rules also can be defined to permit a user working with a limited defined amount of pods. This is done by adding resourceNames under the rules, like so:
+   ```
+   rules:
+   - apiGroup: [""]
+     resources: ["pod"]
+     resourceNames: ["pod1", "pod2"]
+     verbs: ["create", "delete", "get"]
+   ``` 
 
 # Commands
 
