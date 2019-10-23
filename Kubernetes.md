@@ -1,1 +1,62 @@
-## What is Kubernetes?
+## Kubeconfig
+
+The kubeconfig demonstrates what user has access to what cluster.
+
+Let's suppose:
+A user called Ali has access to a cluster called kube-prod.
+A user called Joe has access to a cluster called kube-stg.
+A user called Tom has access to a cluster called kube-dev.
+
+So the associated kubeconfig file is like so:
+
+```
+apiVersion: V1
+kind: Config
+users:
+- name: ali
+  user:
+    client-certificate: ali.crt
+    client-key: ali.key
+- name: joe
+  user:
+    client-certificate: joe.crt
+    client-key: joe.key
+- name: jack
+  user:
+    client-certificate: jack.crt
+    client-key: jack.key
+clusters:
+- name: kube-prod
+  cluster:
+    server: https://kubeprod-server:6443
+    certificate-authority: prodca.crt
+- name: kube-stg
+  cluster:
+    server: https://kubestg-server:6443
+    certificate-authority: stgca.crt
+- name: kube-dev
+  cluster:
+    server: https://kubedev-server:6443
+    certificate-authority: devca.crt
+contexts:
+- name: ali@kube-prod
+  context:
+    user: ali
+    cluster: kube-prod
+- name: joe@kube-stg
+  context:
+    user: joe
+    cluster: kube-stg
+- name: jack@kube-dev 
+  context:
+    user: tom
+    cluster: kube-dev
+```
+
+The aforementioned YAML file consists of 3 separated sections:
+1. Users
+   It lists out the users planned to be used to work with the target clusters
+2. Clusters
+   It lists out the target clusters
+3. Contexts
+   To connect the dots between the defined users and clusters. 
