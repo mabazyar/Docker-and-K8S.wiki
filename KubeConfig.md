@@ -16,16 +16,16 @@ current-context: ali@kube-prod
 users:
 - name: ali
   user:
-    client-certificate: ali.crt
-    client-key: ali.key
+    client-certificate: /etc/certs/ali.crt
+    client-key: /etc/certs/ali.key
 - name: joe
   user:
-    client-certificate: joe.crt
-    client-key: joe.key
+    client-certificate: /etc/certs/joe.crt
+    client-key: /etc/certs/joe.key
 - name: jack
   user:
-    client-certificate: jack.crt
-    client-key: jack.key
+    client-certificate: /etc/certs/jack.crt
+    client-key: /etc/certs/jack.key
 clusters:
 - name: kube-prod
   cluster:
