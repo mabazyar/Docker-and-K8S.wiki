@@ -45,7 +45,7 @@ roleRef:
 2. The granular rules also can be defined to permit a user working with a limited defined amount of pods. This is done by adding resourceNames under the rules, like so:
    ```
    rules:
-   - apiGroup: [""]
+   - apiGroups: [""]
      resources: ["pod"]
      resourceNames: ["pod1", "pod2"]
      verbs: ["create", "delete", "get"]
