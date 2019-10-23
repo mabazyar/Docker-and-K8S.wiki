@@ -7,7 +7,7 @@ The following shows the way how an RBAC YAML file is defined:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: operator
+  name: devops
 rules:
   - apiGroups: [""]
     resources: ["pod"]
@@ -22,6 +22,8 @@ So, now the defined RBAC-set needs to be linked to a particular user. This is ca
 ```
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
+metadata:
+  name: ali-devops-role-binding
 subjects:
 - kind: User
   name: ali
@@ -32,3 +34,11 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 ```
 
+## Note
+1. There is a possibility to have a user limited working within a specified namespace, by putting the namespace key:value 
+   under the metadata. Take, for example:
+
+   ```
+   namespace: developers 
+   ```
+   If the namespace is not defined into the YAML file, the default namespace is picked up implicitly.
