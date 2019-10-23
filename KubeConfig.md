@@ -88,3 +88,23 @@ The aforementioned YAML file consists of 3 separated sections:
    ```
    kubectl config use-context tom@kube-dev
    ```
+3. To list out the current clusters
+   ```
+   kubectl get-clusters
+   ```
+4. To list out the current contexts
+   ```
+   kubectl get-contexts
+   ```
+5. To run the command against a specified kubeconfig file the following option needs to be entered
+   ```
+   --kubeconfig=/home/ali/myconfig
+   ```
+   for example, the below command shows the clusters defined in a given kubeconfig file:
+   ```
+   kubectl --kubeconfig=/home/ali/myconfig get-clusters
+   ```
+   The same for the contexts:
+   ```
+   kubectl --kubeconfig=/home/ali/myconfig get-contexts
+   ``` 
