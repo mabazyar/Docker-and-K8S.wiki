@@ -10,7 +10,7 @@ A user called Tom has access to a cluster called kube-dev.
 So the associated kubeconfig file is like so:
 
 ```
-apiVersion: V1
+apiVersion: v1
 kind: Config
 current-context: ali@kube-prod
 users:
