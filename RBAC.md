@@ -57,3 +57,14 @@ roleRef:
    ```
    kubectl auth can-i delete nodes
    ```
+   ```
+   kubectl auth can-i create deployments
+   ```
+   ```
+   kubectl auth can-i delete pods
+   ```
+
+   To impersonate a user to see if it has specific access, the following command is used:
+   ```
+   kubectl auth can-i create pods --as tom
+   ```
