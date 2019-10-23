@@ -62,7 +62,12 @@ The aforementioned YAML file consists of 3 separated sections:
 3. Contexts
    To connect the dots between the defined users and clusters. 
 
-**Note** current-context sets the default context used by kubectl command.
+**Note** 
+1. current-context sets the default context used by kubectl command.
+2. The users can be restricted to access a designated namespace already defined in a particular cluster. This is done by using the following under the **contexts ** section:
+   ```
+   namespace: prod-tier
+   ```
 
 # Commands:
 
