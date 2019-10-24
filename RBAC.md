@@ -29,7 +29,7 @@ subjects:
   name: ali
   apiGroup: rbac.authorization.k8s.io
 roleRef:
-- kind: Role
+  kind: Role
   name: developer
   apiGroup: rbac.authorization.k8s.io
 ```
