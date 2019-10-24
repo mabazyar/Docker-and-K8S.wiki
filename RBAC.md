@@ -2,7 +2,7 @@
 
 RBAC is used to define an authorization-set for a specified user
 
-The following shows the way how an RBAC YAML file is defined:
+The following shows the way how an RBAC YAML file is defined to permit a user to work with the pods:
 ```
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
