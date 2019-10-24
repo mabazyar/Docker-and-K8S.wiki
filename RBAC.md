@@ -62,11 +62,11 @@ roleRef:
    Otherwise, put whatever the command outputs, but take away every single character from slash (/) onward, for example:
    
        
-       apiGroup: ["extentions"]
+       apiGroups: ["extentions"]
        
-       apiGroup: ["apps"]
+       apiGroups: ["apps"]
        
-       apiGroup: ["certificates.k8s.io"]
+       apiGroups: ["certificates.k8s.io"]
        
 # Commands
 
