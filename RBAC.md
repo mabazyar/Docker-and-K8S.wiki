@@ -67,7 +67,14 @@ roleRef:
        apiGroups: ["apps"]
        
        apiGroups: ["certificates.k8s.io"]
-       
+4. There is a possibility to easily get #3 done. This is done by performing the following command:
+   ```
+   kubectl api-resources | grep -iw <api-resource-name> | aws '{ print $3 }'
+   ``` 
+   whatever the command returns, needs to be written for the apiGroups value, for example, the following is the result for deployments:
+   ```
+   apiGroups: ["apps", "extensions"]
+   ```
 # Commands
 
 1. To list out the defined roles
