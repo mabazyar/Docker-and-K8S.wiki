@@ -59,13 +59,17 @@ roleRef:
        ```
        apiGroups: [""]
        ```
+   
    Otherwise, put whatever the command outputs, but take away every single character from slash (/) onward, for example:
+   
        ```
        apiGroup: ["extentions"]
        ```
+       
        ```
        apiGroup: ["apps"]
        ```
+       
        ```
        apiGroup: ["certificates.k8s.io"]
        ```
