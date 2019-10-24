@@ -2,7 +2,7 @@
 
 RBAC is used to define an authorization-set for a specified user
 
-The following shows the way how an RBAC YAML file is defined to permit a user to work with the pods:
+The following shows the way how an RBAC-ROLE YAML file is defined to permit a user to work with the pods:
 ```
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -17,7 +17,7 @@ rules:
     verbs: ["create"]
 ```
 
-So, now the defined RBAC-set needs to be linked to a particular user. This is called role-binding
+So, now the defined RBAC-ROLE needs to be linked to a particular user. This is called role-binding
 
 ```
 apiVersion: rbac.authorization.k8s.io/v1
@@ -46,11 +46,25 @@ roleRef:
    ```
    rules:
    - apiGroups: [""]
-     resources: ["pod"]
+     resources: ["pods"]
      resourceNames: ["pod1", "pod2"]
      verbs: ["create", "delete", "get"]
    ``` 
-
+3. Within the RBAC-ROLE YAML file under the rules section, apiGroups has to be detailed based on the target resources. As such, by performing the following command:
+   ```
+   kubectl explain <the resource name> | grep VERSION
+   ```
+   It depicts which apiGroup it belongs to as per below:
+   If it returns **v1**, so apiGroups needs to be set like the following:
+       ```
+       apiGroups: [""]
+       ```
+   Otherwise, put whatever the command outputs, but take away every single character from slash (/) onward, for example:
+       ```
+       apiGroup: ["extentions"]
+       apiGroup: ["apps"]
+       apiGroup: ["certificates.k8s.io"]
+       ```
 # Commands
 
 1. To list out the defined roles
