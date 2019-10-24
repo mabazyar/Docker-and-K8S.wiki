@@ -56,23 +56,18 @@ roleRef:
    ```
    It depicts which apiGroup it belongs to as per below:
    If it returns **v1**, so apiGroups needs to be set like the following:
-       ```
+       
        apiGroups: [""]
-       ```
    
    Otherwise, put whatever the command outputs, but take away every single character from slash (/) onward, for example:
    
-       ```
+       
        apiGroup: ["extentions"]
-       ```
        
-       ```
        apiGroup: ["apps"]
-       ```
        
-       ```
        apiGroup: ["certificates.k8s.io"]
-       ```
+       
 # Commands
 
 1. To list out the defined roles
